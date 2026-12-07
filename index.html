@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buat Cewe Kesayangan Nann 💖</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; overflow: hidden; }
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(160deg, #ffd6e8 0%, #ffb3d4 45%, #ff8fc2 100%);
+  }
+
+  /* ===== Love & bunga mengambang ===== */
+  .bg-float {
+    position: fixed; inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .float-item {
+    position: absolute;
+    bottom: -70px;
+    opacity: .85;
+    animation: floatUp linear infinite;
+    filter: drop-shadow(0 0 8px rgba(255,255,255,.7));
+    will-change: transform;
+  }
+  @keyframes floatUp {
+    0%   { transform: translateY(0) rotate(0deg) scale(.7); opacity: 0; }
+    10%  { opacity: .9; }
+    90%  { opacity: .9; }
+    100% { transform: translateY(-120vh) rotate(360deg) scale(1.2); opacity: 0; }
+  }
+
+  /* ===== Slide umum ===== */
+  .slide {
+    position: fixed; inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    z-index: 2;
+    opacity: 0;
+    transform: translateX(60px);
+    transition: opacity .6s ease, transform .6s ease;
+    pointer-events: none;
+  }
+  .slide.active {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: auto;
+  }
+
+  .card {
+    width: min(92vw, 400px);
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    background: rgba(255, 255, 255, .38);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, .75);
+    border-radius: 32px;
+    box-shadow: 0 20px 60px rgba(214, 51, 132, .38),
+                inset 0 1px 0 rgba(255,255,255,.85);
+    overflow: hidden;
+  }
+
+  .card-scroll {
+    overflow-y: auto;
+    padding: 32px 26px 26px;
+    text-align: center;
+    flex: 1;
+    scroll-behavior: smooth;
+  }
+  .card-scroll::-webkit-scrollbar { width: 6px; }
+  .card-scroll::-webkit-scrollbar-track { background: transparent; }
+  .card-scroll::-webkit-scrollbar-thumb {
+    background: rgba(214,51,132,.4);
+    border-radius: 10px;
+  }
+
+  .heart-beat {
+    font-size: 54px;
+    display: inline-block;
+    animation: beat 1.4s ease-in-out infinite;
+    filter: drop-shadow(0 6px 14px rgba(214,51,132,.5));
+  }
+  @keyframes beat {
+    0%, 100% { transform: scale(1); }
+    15%      { transform: scale(1.18); }
+    30%      { transform: scale(1); }
+    45%      { transform: scale(1.12); }
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    margin: 14px 0 10px;
+    font-size: 1.6rem;
+    line-height: 1.4;
+    color: #8a1c4d;
+    letter-spacing: .3px;
+  }
+  .sub {
+    font-weight: 300;
+    font-size: .9rem;
+    color: #b03a6d;
+    margin-bottom: 24px;
+    letter-spacing: .3px;
+  }
+
+  .btn-open {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    font-size: 1rem;
+    color: #fff;
+    padding: 15px 34px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    background: linear-gradient(135deg, #ff5fa2, #d63384);
+    box-shadow: 0 10px 24px rgba(214, 51, 132, .45),
+                inset 0 1px 0 rgba(255,255,255,.4);
+    transition: transform .15s, box-shadow .2s;
+    animation: pulseBtn 2s ease-in-out infinite;
+    -webkit-tap-highlight-color: transparent;
+    letter-spacing: .5px;
+  }
+  .btn-open:hover { transform: translateY(-2px) scale(1.04); }
+  .btn-open:active { transform: scale(.95); }
+  @keyframes pulseBtn {
+    0%, 100% { box-shadow: 0 10px 24px rgba(214,51,132,.45); }
+    50%      { box-shadow: 0 10px 32px rgba(214,51,132,.75); }
+  }
+
+  .dots {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 12px;
+  }
+  .dot {
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    border: 2px solid #d63384;
+    background: transparent;
+    transition: all .2s ease;
+  }
+  .dot.filled {
+    background: #d63384;
+    transform: scale(1.15);
+    box-shadow: 0 0 12px rgba(214,51,132,.75);
+  }
+  .dots.shake { animation: shake .45s; }
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    20%,60% { transform: translateX(-12px); }
+    40%,80% { transform: translateX(12px); }
+  }
+
+  .msg {
+    height: 18px;
+    font-size: .8rem;
+    color: #c2185b;
+    margin-bottom: 14px;
+    opacity: 0;
+    transition: opacity .3s;
+  }
+  .msg.show { opacity: 1; }
+
+  .keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .keypad button {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 500;
+    color: #8a1c4d;
+    padding: 15px 0;
+    border: none;
+    border-radius: 18px;
+    background: rgba(255,255,255,.6);
+    cursor: pointer;
+    transition: transform .12s, background .2s, box-shadow .2s;
+    box-shadow: 0 4px 10px rgba(214,51,132,.18);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .keypad button:hover { background: rgba(255,255,255,.9); }
+  .keypad button:active {
+    transform: scale(.9);
+    box-shadow: 0 2px 6px rgba(214,51,132,.28);
+  }
+  .keypad .del { color: #c2185b; }
+  .keypad .empty { visibility: hidden; }
+
+  .unlock-overlay {
+    position: fixed; inset: 0;
+    z-index: 50;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle, #ffd6e8, #ff8fc2);
+  }
+  .unlock-overlay.show { display: flex; }
+  .unlock-overlay span {
+    font-size: 90px;
+    animation: popHeart .95s ease forwards;
+  }
+  @keyframes popHeart {
+    0%   { transform: scale(0); opacity: 0; }
+    50%  { transform: scale(1.3); opacity: 1; }
+    100% { transform: scale(14); opacity: 0; }
+  }
+
+  /* ===== BINGKAI FOTO PINK GRADASI ===== */
+  .photo-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    border-radius: 24px;
+    padding: 6px;
+    margin-bottom: 22px;
+    background: linear-gradient(135deg,
+      #ff9ec8 0%,
+      #ff5fa2 25%,
+      #d63384 50%,
+      #ff5fa2 75%,
+      #ff9ec8 100%);
+    background-size: 200% 200%;
+    animation: borderShine 4s ease infinite;
+    box-shadow:
+      0 0 0 3px rgba(255,255,255,.85),
+      0 0 0 6px rgba(255,143,194,.5),
+      0 16px 40px rgba(214, 51, 132, .45);
+    overflow: hidden;
+  }
+  @keyframes borderShine {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .photo-frame img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 18px;
+  }
+
+  .photo-frame::before,
+  .photo-frame::after {
+    content: "💖";
+    position: absolute;
+    font-size: 18px;
+    z-index: 3;
+    filter: drop-shadow(0 2px 4px rgba(214,51,132,.5));
+    animation: heartPop 2s ease-in-out infinite;
+  }
+  .photo-frame::before { top: 6px; left: 6px; }
+  .photo-frame::after  { bottom: 6px; right: 6px; animation-delay: 1s; }
+
+  @keyframes heartPop {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.25); }
+  }
+
+  .caption {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 300;
+    font-size: 1rem;
+    line-height: 1.9;
+    color: #6d1740;
+    margin-bottom: 12px;
+    letter-spacing: .2px;
+    text-align: left;
+  }
+
+  .nav-btns {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 22px;
+    padding-top: 8px;
+  }
+  .nav-btns button {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    font-size: .9rem;
+    padding: 11px 24px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    background: linear-gradient(135deg, #ff5fa2, #d63384);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(214,51,132,.35);
+    transition: transform .12s, box-shadow .2s;
+    -webkit-tap-highlight-color: transparent;
+    letter-spacing: .3px;
+  }
+  .nav-btns button:hover { transform: translateY(-1px); }
+  .nav-btns button:active { transform: scale(.94); }
+
+  .bouquet {
+    font-size: 68px;
+    line-height: 1.1;
+    margin-bottom: 18px;
+    display: inline-block;
+    animation: sway 3s ease-in-out infinite;
+    filter: drop-shadow(0 8px 22px rgba(214,51,132,.5));
+  }
+  @keyframes sway {
+    0%, 100% { transform: rotate(-4deg); }
+    50%      { transform: rotate(4deg); }
+  }
+
+  .letter {
+    position: relative;
+    background: #fffaf5;
+    border-radius: 16px;
+    padding: 32px 24px 24px;
+    text-align: left;
+    box-shadow: 0 12px 30px rgba(214,51,132,.3);
+    border: 1px solid #ffd6e8;
+  }
+  .letter::before {
+    content: "💌";
+    position: absolute;
+    top: -20px; left: 50%;
+    transform: translateX(-50%);
+    font-size: 34px;
+    filter: drop-shadow(0 4px 8px rgba(214,51,132,.4));
+  }
+  .letter p {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 300;
+    font-size: .95rem;
+    line-height: 1.95;
+    color: #6d1740;
+    margin-bottom: 15px;
+    letter-spacing: .2px;
+  }
+  .letter p:last-child { margin-bottom: 0; }
+  .letter .signature {
+    text-align: right;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: #d63384;
+    margin-top: 18px;
+    font-size: 1.05rem;
+  }
+
+  .closing-main {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.25rem;
+    color: #d63384;
+    line-height: 1.7;
+    margin: 22px 0 18px;
+    animation: beat 2s ease-in-out infinite;
+    display: inline-block;
+  }
+  .closing-tag {
+    display: inline-block;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    font-size: .7rem;
+    letter-spacing: 2.5px;
+    color: #fff;
+    background: linear-gradient(135deg, #ff5fa2, #d63384);
+    padding: 11px 22px;
+    border-radius: 30px;
+    box-shadow: 0 8px 20px rgba(214,51,132,.4);
+  }
+</style>
+</head>
+<body>
+
+  <div class="bg-float" id="bgFloat"></div>
+
+  <!-- ================= SLIDE 1 ================= -->
+  <section class="slide active" id="slide1">
+    <div class="card">
+      <div class="card-scroll">
+        <div class="heart-beat">💖</div>
+        <h1>Buat Cewe<br>Kesayangan Nann</h1>
+        <p class="sub">Ada sesuatu buat kamu... 💌</p>
+        <button class="btn-open" id="btnOpen">Buka Disini Sayang</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 2 ================= -->
+  <section class="slide" id="slide2">
+    <div class="card">
+      <div class="card-scroll">
+        <div class="heart-beat">💖</div>
+        <h1>Buat Cewe Nann<br>yang Paling di Sayang</h1>
+        <p class="sub">PIN nya tanggal jadian kita 💕</p>
+
+        <div class="dots" id="dots">
+          <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+          <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+        </div>
+
+        <div class="msg" id="msg"></div>
+
+        <div class="keypad" id="keypad">
+          <button data-key="1">1</button>
+          <button data-key="2">2</button>
+          <button data-key="3">3</button>
+          <button data-key="4">4</button>
+          <button data-key="5">5</button>
+          <button data-key="6">6</button>
+          <button data-key="7">7</button>
+          <button data-key="8">8</button>
+          <button data-key="9">9</button>
+          <button class="empty"></button>
+          <button data-key="0">0</button>
+          <button class="del" data-key="del">⌫</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 3 ================= -->
+  <section class="slide" id="slide3">
+    <div class="card">
+      <div class="card-scroll">
+        <div class="photo-frame">
+          <img src="https://i.ibb.co.com/93YWG4Kf/IMG-20261206-WA0246.jpg" alt="Mell">
+        </div>
+        <p class="caption">Mell, aku masih nggak nyangka akhirnya kita jadian.</p>
+        <p class="caption">Walau sekarang kita LDR, makasih udah milih aku dan udah mau jalanin hubungan ini sama aku.</p>
+        <p class="caption">Aku nyaman dan sayang banget sama kamu.</p>
+        <div class="nav-btns">
+          <button id="next3">Lanjut ➜</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 4 ================= -->
+  <section class="slide" id="slide4">
+    <div class="card">
+      <div class="card-scroll">
+        <div class="photo-frame">
+          <img src="https://i.ibb.co.com/PRkXnqV/IMG-20261206-WA0253.jpg" alt="Mell">
+        </div>
+        <p class="caption">Mell, aku tau LDR nggak gampang. Jarak bikin kita nggak bisa ketemu tiap hari.</p>
+        <p class="caption">Tapi aku tau kamu selalu berusaha buat kita. Makasih udah bertahan dan nggak nyerah.</p>
+        <p class="caption">Aku bangga sama kamu, dan aku bakal selalu support kamu dari sini. Kalau capek, cerita ke aku ya.</p>
+        <div class="nav-btns">
+          <button id="next4">Lanjut ➜</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 5 ================= -->
+  <section class="slide" id="slide5">
+    <div class="card">
+      <div class="card-scroll">
+        <div class="photo-frame">
+          <img src="https://i.ibb.co.com/0yw4zBS2/IMG-20261207-WA0010.jpg" alt="Mell">
+        </div>
+        <p class="caption">Mell, aku nggak janji bisa selalu ada di samping kamu secara fisik.</p>
+        <p class="caption">Tapi aku janji bakal selalu ada buat kamu, dengerin kamu, dan pilih kamu tiap hari.</p>
+        <p class="caption">Makasih udah jadi cewek kesayangan aku. Ayo kita jalanin hubungan ini bareng-bareng sampai ketemu.</p>
+        <div class="nav-btns">
+          <button id="next5">Lanjut ➜</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 6 ================= -->
+  <section class="slide" id="slide6">
+    <div class="card">
+      <div class="card-scroll">
+        <div class="bouquet">💐🌹🌷</div>
+        <div class="letter">
+          <p>Mell cantik,</p>
+          <p>Makasih ya udah hadir di hidup Nann. Makasih udah mau jalanin hubungan ini bareng-bareng, walau sekarang kita masih LDR. Nann tau nggak selalu gampang, tapi Nann bakal selalu usaha buat kamu.</p>
+          <p>Nann bangga sama kamu, sama semua usaha dan kesabaran kamu. Kalau capek, istirahat ya. Kalau sedih, cerita ke Nann. Kamu nggak pernah sendirian.</p>
+          <p>Nann sayang banget sama kamu, Mell. Selalu.</p>
+          <div class="signature">— Nann 💖</div>
+        </div>
+
+        <div class="closing-main">
+          Thanks ya cantikk,<br>
+          udah mau sayang sama Nann.<br>
+          Nann sayang banget sama kamuuu 💕
+        </div>
+        <br>
+        <span class="closing-tag">ALWAYS I LOVE YOU TOO MORE SAYANG</span>
+
+        <div class="nav-btns">
+          <button id="restartBtn">Dari Awal 🔁</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="unlock-overlay" id="unlockOverlay"><span>💖</span></div>
+
+  <audio id="bgMusic" loop preload="auto">
+    <source src="tiktokio.com1796685858_FLz488bmlWRmgQC1XXVv.mp3" type="audio/mpeg">
+  </audio>
+
+<script>
+  const slides = {
+    1: document.getElementById('slide1'),
+    2: document.getElementById('slide2'),
+    3: document.getElementById('slide3'),
+    4: document.getElementById('slide4'),
+    5: document.getElementById('slide5'),
+    6: document.getElementById('slide6'),
+  };
+  let current = 1;
+
+  function goToSlide(n) {
+    if (n === current) return;
+    const from = slides[current];
+    const to = slides[n];
+    from.classList.remove('active');
+    setTimeout(() => {
+      to.classList.add('active');
+      const scroller = to.querySelector('.card-scroll');
+      if (scroller) scroller.scrollTop = 0;
+      current = n;
+    }, 280);
+  }
+
+  document.getElementById('btnOpen').addEventListener('click', () => goToSlide(2));
+
+  const PIN = "061226";
+  let input = "";
+
+  const dots    = document.getElementById('dots');
+  const dotEls  = dots.querySelectorAll('.dot');
+  const msg     = document.getElementById('msg');
+  const keypad  = document.getElementById('keypad');
+  const overlay = document.getElementById('unlockOverlay');
+  const music   = document.getElementById('bgMusic');
+
+  function updateDots() {
+    dotEls.forEach((d, i) => d.classList.toggle('filled', i < input.length));
+  }
+  function showMsg(text, type) {
+    msg.textContent = text;
+    msg.style.color = type === 'error' ? '#d81b60' : '#1b9e5a';
+    msg.classList.add('show');
+  }
+  function resetMsg() { msg.classList.remove('show'); }
+
+  function checkPin() {
+    if (input === PIN) {
+      resetMsg();
+      showMsg("PIN benar, membuka kejutan... 💝", 'ok');
+      setTimeout(unlock, 350);
+    } else {
+      dots.classList.add('shake');
+      showMsg("PIN salah, coba lagi yaa 💔", 'error');
+      setTimeout(() => {
+        dots.classList.remove('shake');
+        input = "";
+        updateDots();
+        resetMsg();
+      }, 900);
+    }
+  }
+
+  keypad.addEventListener('click', (e) => {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    const key = btn.dataset.key;
+    if (!key) return;
+    if (key === 'del') {
+      input = input.slice(0, -1);
+      updateDots();
+      resetMsg();
+      return;
+    }
+    if (input.length >= PIN.length) return;
+    input += key;
+    updateDots();
+    if (input.length === PIN.length) setTimeout(checkPin, 150);
+  });
+
+  function unlock() {
+    overlay.classList.add('show');
+    music.volume = 0.6;
+    music.play().catch(err => console.log("Audio gagal:", err));
+    setTimeout(() => {
+      overlay.classList.remove('show');
+      goToSlide(3);
+    }, 1000);
+  }
+
+  document.getElementById('next3').addEventListener('click', () => goToSlide(4));
+  document.getElementById('next4').addEventListener('click', () => goToSlide(5));
+  document.getElementById('next5').addEventListener('click', () => goToSlide(6));
+
+  document.getElementById('restartBtn').addEventListener('click', () => {
+    music.pause();
+    music.currentTime = 0;
+    input = "";
+    updateDots();
+    resetMsg();
+    goToSlide(1);
+  });
+
+  const emojis = ['💖','💕','🌹','🌸','💗','🌺','💞','🌷','❤️','🌼','💘','🥀'];
+  const bg = document.getElementById('bgFloat');
+  function spawnItem() {
+    const el = document.createElement('div');
+    el.className = 'float-item';
+    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.fontSize = (16 + Math.random() * 26) + 'px';
+    const dur = 8 + Math.random() * 8;
+    el.style.animationDuration = dur + 's';
+    el.style.animationDelay = (Math.random() * 2) + 's';
+    bg.appendChild(el);
+    setTimeout(() => el.remove(), (dur + 2) * 1000);
+  }
+  for (let i = 0; i < 14; i++) spawnItem();
+  setInterval(spawnItem, 700);
+</script>
+</body>
+</html>
